@@ -1,28 +1,35 @@
-import pygame as pg
+import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
+from player import Player
 
 def main():
-    pg.init()
+    pygame.init()
     
-    game_clock = pg.time.Clock()
+    game_clock = pygame.time.Clock()
     dt = 0
-    
-    print(f"Starting Asteroids with pygame version: {pg.version.ver}")
+    print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}\nScreen height: {SCREEN_HEIGHT}")
-    
-    screen = pg.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SCALED)
-    pg.display.set_caption("Asteroids")
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SCALED)
+    pygame.display.set_caption("Asteroids")
+
+    ## Initialize Player Object
+    ship = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
 
     while True:
         log_state()
-        for event in pg.event.get():
-            if event.type == pg.QUIT:
+        
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
                 return
 
         screen.fill("black")
+        ship.update(dt)
+        ship.draw(screen)
+        pygame.display.flip()
+        
+        # limits framerate to 60 FPS
         dt = game_clock.tick(60)/1000
-        pg.display.flip()
 
 
 
