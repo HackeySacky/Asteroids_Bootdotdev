@@ -2,6 +2,8 @@ import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main():
     pygame.init()
@@ -13,8 +15,17 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SCALED)
     pygame.display.set_caption("Asteroids")
 
+    ## Initialize Groups
+    asteroids = pygame.sprite.Group()
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
+
     ## Initialize Player Object
     ship = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+    play_area = AsteroidField()
 
     while True:
         log_state()
@@ -24,8 +35,9 @@ def main():
                 return
 
         screen.fill("black")
-        ship.update(dt)
-        ship.draw(screen)
+        updatable.update(dt)
+        for item in drawable:
+            item.draw(screen)
         pygame.display.flip()
         
         # limits framerate to 60 FPS
